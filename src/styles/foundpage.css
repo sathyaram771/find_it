@@ -1,0 +1,78 @@
+/* General Form Styling */
+form {
+  background-color: #f9fafb;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin-top: 40px;
+}
+
+/* Heading */
+form h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #1f2937;
+}
+
+/* Labels */
+form label {
+  font-weight: 600;
+  color: #374151;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Inputs & Textarea */
+form input[type="text"],
+form input[type="date"],
+form select,
+form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="date"]:focus,
+form select:focus,
+form textarea:focus {
+  border-color: #3b82f6;
+  outline: none;
+}
+
+/* Button Styling */
+form button {
+  background-color: #10b981;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+form button:hover {
+  background-color: #059669;
+}
+
+form button[type="button"] {
+  background-color: #3b82f6;
+  margin-bottom: 20px;
+}
+
+form button[type="button"]:hover {
+  background-color: #2563eb;
+}
+
+form input[type="file"] {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 20px
+}
