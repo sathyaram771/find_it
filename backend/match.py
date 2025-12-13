@@ -19,13 +19,15 @@ from uuid import uuid4
 device = "cuda" if torch.cuda.is_available() else "cpu"
 clip_model, preprocess = clip.load("ViT-B/32", device=device)
 
-def create_match(lost_user_id, found_user_id):
+def create_match(lost_user_id, found_user_id, lost_item_id,found_item_id):
     chat_room_id = f"{lost_user_id}_{found_user_id}_{uuid4().hex[:6]}"
     match_data = {
         "lost_user_id": lost_user_id,
         "found_user_id": found_user_id,
         "chat_room_id": chat_room_id,
-        "case_closed": False
+        "case_closed": False,
+        "lost_item_id": lost_item_id,
+        "found_item_id":found_item_id
     }
     response = requests.post(
         f"{SUPABASE_URL}/rest/v1/matches",
@@ -139,6 +141,7 @@ def match_with_found_items():
     lost_img_file = request.files["lost_image"]
     lost_img_path = os.path.join("temp", "lost_query.png")
     lost_img_file.save(lost_img_path)
+    lost_item_id = request.form["lost_item_id"]
 
     lost_item = {
         "description": request.form["lost_description"],
@@ -166,7 +169,7 @@ def match_with_found_items():
                 result = is_potential_match(found_item, lost_item)
                 if result["match"]:
                     result["lost_item"] = item
-                    create_match(lost_user_id=request.form["lost_user_id"], found_user_id=item["user_id"])
+                    create_match(lost_user_id=request.form["lost_user_id"], found_user_id=item["user_id"],lost_item_id = lost_item_id,found_item_id = item["item_id"])
                     matches.append(result)
                 os.remove(found_img_path)
             except Exception as e:
@@ -185,6 +188,7 @@ def match_with_lost_items():
     found_img_file = request.files["found_image"]
     found_img_path = os.path.join("temp", "found_query.png")
     found_img_file.save(found_img_path)
+    found_item_id = request.form["found_item_id"]
 
     found_item = {
         "description": request.form["found_description"],
@@ -212,7 +216,7 @@ def match_with_lost_items():
                 result = is_potential_match(found_item, lost_item)
                 if result["match"]:
                     result["lost_item"] = item
-                    create_match(lost_user_id=item["user_id"], found_user_id=request.form["found_user_id"])
+                    create_match(lost_user_id=item["user_id"], found_user_id=request.form["found_user_id"],found_item_id=found_item_id,lost_item_id=item["item_id"])
                     matches.append(result)
                 os.remove(lost_img_path)
             except Exception as e:

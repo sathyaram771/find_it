@@ -7,6 +7,7 @@ import Login from '../login_page/Login';
 import Signup from '../signup_page/Signup';
 import Lostpage from '../lostpage';
 import Foundpage from '../foundpage';
+import Profile from '../profilepage';
 
 const Routess = [
 {
@@ -33,6 +34,11 @@ const Routess = [
 {
     path: '/found',
     element: <Foundpage />
+
+},
+{
+    path: '/profile',
+    element: <Profile />
 }]
 
 export default Routess;

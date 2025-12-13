@@ -20,7 +20,7 @@ const Sidebar = ({ width }) => {
           style={{ width: `${width}px`, minWidth: `${width}px`, maxWidth: `${width}px` }}
         >
           <Menu>
-            <MenuItem>PROFILE</MenuItem>
+            <MenuItem onClick={() => navigate('/profile')}>PROFILE</MenuItem>
             <MenuItem>HISTORY</MenuItem>
             <MenuItem onClick={() => navigate('/lost')}>REPORT ITEM LOST</MenuItem>
             <MenuItem onClick={() => navigate('/found')}>REPORT ITEM FOUND</MenuItem>

@@ -75,7 +75,12 @@ e.preventDefault();
       image_URL: imageUrl,
       case_closed: false,
     }
-  ]);
+  ])
+  .select();
+
+  const item_id = data[0].item_id;
+  alert(item_id,toString());
+
 
   if (error) {
   console.error("Insert error:", error.message, error.details, error);
@@ -90,6 +95,7 @@ e.preventDefault();
     formData.append("found_image", image);
     const user_id = localStorage.getItem('user_id');
     formData.append("found_user_id", user_id);
+    formData.append("found_item_id",item_id);
     try {
       const response = await fetch("http://127.0.0.1:5000/match_with_lost_items", {
         method: "POST",
