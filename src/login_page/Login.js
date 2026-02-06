@@ -31,6 +31,7 @@ function Login() {
     const userId = data.user.id;
     localStorage.setItem('user_id', userId.toString());
     localStorage.setItem('user_email',email);
+    localStorage.setItem("isLoggedIn", "true");
     alert(email);
     alert(localStorage.getItem('user_id'));
     alert('Logged in successfully!');

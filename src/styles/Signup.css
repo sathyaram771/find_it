@@ -1,54 +1,152 @@
-.form-container {
-  max-width: 400px;
-  margin: 60px auto;
-  padding: 40px;
-  background-color: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #3b82f6;
+  --accent: #facc15;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --success: #16a34a;
+  --danger: #dc2626;
 }
 
-.form {
-  display: flex;
-  flex-direction: column;
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
 }
+
+body {
+  background: linear-gradient(
+    135deg,
+    #eef2ff,
+    #f8fafc,
+    #ecfeff
+  );
+  min-height: 100vh;
+}
+
+/* ---------- Signup Form Container ---------- */
+
+.form-container {
+  max-width: 450px;
+  margin: 90px auto 40px;
+  padding: 42px 36px;
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow:
+    0 12px 30px rgba(15, 23, 42, 0.08),
+    0 6px 14px rgba(15, 23, 42, 0.05);
+  position: relative;
+}
+
+/* Royal accent strip */
+.form-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    var(--primary-light),
+    var(--accent)
+  );
+  border-radius: 16px 16px 0 0;
+}
+
+/* ---------- Inputs ---------- */
 
 .form input {
-  margin: 15px 0;
-  padding: 14px;
-  font-size: 16px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  outline: none;
-  transition: border-color 0.3s ease;
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: #f9fafb;
+  font-size: 15px;
+  color: var(--text-dark);
+  transition: all 0.25s ease;
+}
+
+.form input::placeholder {
+  color: var(--text-muted);
 }
 
 .form input:focus {
-  border-color: #3b82f6;
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
+/* ---------- Signup Button ---------- */
+
 .form button {
+  width: 100%;
   padding: 14px;
-  background-color: #3b82f6;
-  color: white;
+  margin-top: 8px;
+  border-radius: 10px;
   border: none;
   font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #ffffff;
   cursor: pointer;
-  border-radius: 6px;
-  margin-top: 20px;
-  transition: background-color 0.3s ease;
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-light)
+  );
+  box-shadow:
+    0 6px 16px rgba(30, 58, 138, 0.28);
+  transition: all 0.3s ease;
 }
 
 .form button:hover {
-  background-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 24px rgba(30, 58, 138, 0.38);
 }
+
+.form button:active {
+  transform: translateY(0);
+  box-shadow:
+    0 4px 12px rgba(30, 58, 138, 0.25);
+}
+
+/* ---------- Switch to Login Button ---------- */
 
 .auth-switch-btn {
   display: block;
-  text-align: center;
-  margin-top: 20px;
-  background: none;
-  border: none;
-  color: #ef4444;
-  cursor: pointer;
+  margin: 28px auto 0;
+  padding: 10px 20px;
   font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1px dashed var(--primary-light);
+  background-color: rgba(59, 130, 246, 0.06);
+  color: var(--primary);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.auth-switch-btn:hover {
+  background-color: rgba(59, 130, 246, 0.15);
+  border-style: solid;
+  transform: translateY(-1px);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 480px) {
+  .form-container {
+    margin: 70px 16px;
+    padding: 32px 24px;
+  }
 }

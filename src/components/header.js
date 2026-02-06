@@ -11,7 +11,7 @@ function Component1({title}){
                 <div className="buttons">
                     <button className="btn" onClick={() => navigate('/home')} >Home</button>
                     <button className = "btn" onClick={() => navigate('/about')}>About</button>
-                    <button className = "btn">Contact</button>
+                    <button className = "btn" onClick={() => navigate('/guide')}>Guide</button>
                 </div>
                 <h1 style={{Marginleft:400}}>{title}</h1>
             </div>

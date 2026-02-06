@@ -1,42 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --sidebar-bg: #f8fafc;
+  --sidebar-bg-soft: #eef2ff;
+  --sidebar-hover-bg: rgba(59, 130, 246, 0.12);
+  --sidebar-active: #2563eb;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #facc15;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---------- Sidebar Wrapper ---------- */
+
 .custom-sidebar {
-  height: 100vh;
-  background-color: #1e293b;
-  color: #f1f5f9;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
-  overflow: hidden;
+  height: 100%;
+  border-right: 1px solid var(--border);
+  background: linear-gradient(
+    180deg,
+    var(--sidebar-bg),
+    var(--sidebar-bg-soft)
+  );
 }
 
+/* ---------- Menu Container ---------- */
 
-.custom-sidebar .ps-menu {
-  padding: 16px 0;
+.ps-menu-root {
+  padding-top: 24px;
 }
 
-.custom-sidebar .ps-menuitem-root {
-  padding: 12px 24px;
-  font-size: 16px;
-  font-weight: 500;
-  color: #f1f5f9;
-  transition: background 0.2s ease, color 0.2s ease;
-}
+/* ---------- Menu Item ---------- */
 
-.custom-sidebar .ps-menuitem-root:hover {
-  background-color: #334155;
-  color: #fbbf24;
-}
-
-.custom-sidebar .ps-submenu-content .ps-menuitem-root {
-  padding-left: 40px;
+.ps-menu-button {
+  margin: 6px 12px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  color: var(--text-dark);
   font-size: 14px;
-  color: #cbd5e1;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  background-color: transparent;
+  transition: background-color 0.25s ease,
+              transform 0.25s ease,
+              color 0.25s ease;
 }
 
-.custom-sidebar .ps-submenu-content .ps-menuitem-root:hover {
-  color: #facc15;
+/* ---------- Hover ---------- */
+
+.ps-menu-button:hover {
+  background-color: var(--sidebar-hover-bg);
+  color: var(--sidebar-active);
+  transform: translateX(4px);
 }
 
-.custom-sidebar .ps-menuitem-active {
-  background-color: #0f172a;
-  color: #fbbf24;
+/* ---------- Active ---------- */
+
+.ps-menu-button.ps-active {
+  background: linear-gradient(
+    90deg,
+    #dbeafe,
+    #eff6ff
+  );
+  color: var(--sidebar-active);
+  box-shadow: inset 4px 0 0 var(--sidebar-active);
+}
+
+/* ---------- Logout (Last Item) ---------- */
+
+.ps-menu-root .ps-menuitem-root:last-child .ps-menu-button {
+  margin-top: 28px;
+  color: #dc2626;
+}
+
+.ps-menu-root .ps-menuitem-root:last-child .ps-menu-button:hover {
+  background-color: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+  transform: translateX(4px);
+}
+
+/* ---------- Icons ---------- */
+
+.ps-menu-icon {
+  color: inherit;
+}
+
+/* ---------- Scrollbar ---------- */
+
+.custom-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-sidebar::-webkit-scrollbar-thumb {
+  background-color: #c7d2fe;
+  border-radius: 10px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+  .ps-menu-button {
+    font-size: 13px;
+    padding: 12px 14px;
+  }
 }

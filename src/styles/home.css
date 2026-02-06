@@ -1,58 +1,142 @@
-.layout {
-  height: calc(100vh - 70px);
-  position: relative;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #3b82f6;
+  --accent: #facc15;
+  --bg: #f1f5f9;
+  --panel-bg: #ffffff;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-strong: 0 14px 40px rgba(15, 23, 42, 0.12);
 }
 
-/* Always visible resizer */
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  min-height: 100vh;
+}
+
+/* ---------- Layout ---------- */
+
+.layout {
+  display: flex;
+  position: relative;
+  height: calc(100vh - 70px);
+  overflow: hidden;
+}
+
+/* ---------- Resizer ---------- */
+
 .resizer {
   position: absolute;
   top: 0;
   height: 100%;
-  width: 6px;
-  background-color: #94a3b8;
+  width: 5px;
   cursor: col-resize;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(59, 130, 246, 0.35),
+    transparent
+  );
   z-index: 10;
-  transition: background-color 0.2s ease;
 }
 
-.resizer:hover {
-  background-color: #64748b;
-}
+/* ---------- Home Wrapper ---------- */
 
 .home-wrapper {
-  text-align: center;
-  padding: 120px 60px;
-  overflow: auto;
+  flex: 1;
+  padding: 70px 80px;
+  transition: margin-left 0.15s ease;
+  overflow-y: auto;
 }
 
-.home-text {
-  font-size: 28px;
-  color: #1e293b;
-  margin: 40px 0;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
+/* ---------- Hero Section ---------- */
+
+.hero {
+  max-width: 700px;
+  margin-bottom: 70px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 18px;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--text-muted);
   line-height: 1.6;
 }
 
-.button-row {
-  display: flex;
-  justify-content: center;
-  gap: 40px;
-  margin-top: 30px;
+/* ---------- Features ---------- */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+  margin-bottom: 60px;
 }
 
-.button-row button {
-  padding: 14px 24px;
+.feature-card {
+  background: var(--panel-bg);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-strong);
+}
+
+.feature-card h3 {
   font-size: 18px;
-  background-color: #10b981;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-dark);
 }
 
-.button-row button:hover {
-  background-color: #059669;
+.feature-card p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ---------- Footer Note ---------- */
+
+.home-footer-note {
+  font-size: 14px;
+  color: var(--text-muted);
+  border-left: 4px solid var(--primary-light);
+  padding-left: 14px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+  .home-wrapper {
+    padding: 40px 30px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
 }
