@@ -375,5 +375,47 @@ def match_with_lost_items():
         if os.path.exists(found_img_path):
             os.remove(found_img_path)
 
+@app.route("/close_case", methods=["POST"])
+def close_case():
+    data = request.json
+    lost_item_id = data["lost_item_id"]
+    found_item_id = data["found_item_id"]
+    found_user_email = data["found_user_email"]
+
+    found_check = requests.get(
+        f"{SUPABASE_URL}/rest/v1/found_items?item_id=eq.{found_item_id}&user_email=eq.{found_user_email}&select=item_id",
+        headers=HEADERS
+    )
+
+    if found_check.status_code != 200 or not found_check.json():
+        return jsonify({
+            "success": False,
+            "message": "Invalid Found Item ID or email mismatch"
+        })
+
+    lost_update = requests.patch(
+        f"{SUPABASE_URL}/rest/v1/lost_items?item_id=eq.{lost_item_id}",
+        headers={**HEADERS, "Content-Type": "application/json"},
+        json={"case_closed": True}
+    )
+
+    found_update = requests.patch(
+        f"{SUPABASE_URL}/rest/v1/found_items?item_id=eq.{found_item_id}",
+        headers={**HEADERS, "Content-Type": "application/json"},
+        json={"case_closed": True}
+    )
+
+    if lost_update.status_code not in [200, 204] or found_update.status_code not in [200, 204]:
+        return jsonify({
+            "success": False,
+            "message": "Failed to update case status"
+        })
+
+    return jsonify({
+        "success": True,
+        "message": "Case closed successfully"
+    })
+
+
 if __name__ == "__main__":
     app.run(debug=True)

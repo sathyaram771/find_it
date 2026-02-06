@@ -1,59 +1,149 @@
-/* Container layout: sidebar + content */
-.layout {
-  display: flex;
-  height: 100vh;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #3b82f6;
+  --accent: #facc15;
+  --navbar-bg: #0f172a;
+  --navbar-bg-light: #020617;
+  --text-light: #e5e7eb;
+  --text-muted: #94a3b8;
+  --border: #1e293b;
+  --shadow: 0 6px 18px rgba(2, 6, 23, 0.45);
 }
 
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
 
-/* Main navbar area on the right */
+/* ---------- Main Navbar Wrapper ---------- */
+
 .main-navbar {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  background-color: #1e293b;
-  height: 70px;
-  color: white;
-  padding: 0 20px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(
+    90deg,
+    var(--navbar-bg),
+    var(--navbar-bg-light)
+  );
+  box-shadow: var(--shadow);
+  border-bottom: 1px solid var(--border);
 }
 
-/* Navbar content layout */
+/* ---------- Navbar ---------- */
+
 .navbar {
+  height: 72px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 36px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex: 1;
-  padding: 0 20px;
+  justify-content: center;
+  position: relative;
 }
 
-/* Button group */
+/* ---------- Title (Centered Always) ---------- */
+
+.navbar h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-light);
+  margin: 0;
+  text-align: center;
+  position: relative;
+}
+
+/* underline accent */
+.navbar h1::after {
+  content: '';
+  display: block;
+  width: 60%;
+  height: 3px;
+  margin: 6px auto 0;
+  background: linear-gradient(
+    90deg,
+    var(--primary-light),
+    var(--accent)
+  );
+  border-radius: 2px;
+}
+
+/* ---------- Navigation Buttons ---------- */
+
 .buttons {
+  position: absolute;
+  left: 36px;
   display: flex;
-  gap: 20px;
+  gap: 18px;
 }
 
-/* Button style */
+/* ---------- Individual Button ---------- */
+
 .btn {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  border-radius: 8px;
+  border: 1px solid transparent;
   background-color: transparent;
-  border: 2px solid #f1f5f9;
-  padding: 8px 16px;
-  border-radius: 6px;
-  color: #f1f5f9;
-  font-size: 16px;
-  transition: 0.3s ease;
+  color: var(--text-light);
   cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+/* hover underline effect */
+.btn::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transition: all 0.25s ease;
+  transform: translateX(-50%);
+}
+
+.btn:hover::after {
+  width: 70%;
 }
 
 .btn:hover {
-  background-color: #f1f5f9;
-  color: #1e293b;
+  color: var(--accent);
 }
 
-/* Title style */
-.navbar h1 {
-  font-size: 24px;
-  font-weight: bold;
-  color: #fbbf24;
-  margin-left: auto;
-  margin-right: auto;
+/* ---------- Focus ---------- */
+
+.btn:focus {
+  outline: none;
+  color: var(--accent);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 20px;
+  }
+
+  .navbar h1 {
+    font-size: 22px;
+  }
+
+  .buttons {
+    left: 20px;
+    gap: 12px;
+  }
+
+  .btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
 }

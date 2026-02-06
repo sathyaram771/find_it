@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #3b82f6;
+  --accent: #facc15;
+  --bg: #f1f5f9;
+  --panel-bg: #ffffff;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---------- Page Wrapper ---------- */
+
+.about-container {
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+
+/* ---------- Content ---------- */
+
+.about-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 40px;
+}
+
+/* ---------- Section Cards ---------- */
+
+.about-section {
+  background-color: var(--panel-bg);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-soft);
+  border-left: 5px solid transparent;
+}
+
+.about-section h2 {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.about-section h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.about-section p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* ---------- List ---------- */
+
+.about-section ul {
+  padding-left: 20px;
+  margin-top: 10px;
+}
+
+.about-section li {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+/* ---------- Highlight ---------- */
+
+.about-section.highlight {
+  border-left-color: var(--accent);
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #fefce8
+  );
+}
+
+/* ---------- Intro Section ---------- */
+
+.about-section.intro {
+  border-left-color: var(--primary-light);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+  .about-content {
+    padding: 40px 20px;
+  }
+
+  .about-section {
+    padding: 22px;
+  }
+
+  .about-section h2 {
+    font-size: 22px;
+  }
+}

@@ -1,78 +1,191 @@
-/* General Form Styling */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #3b82f6;
+  --accent: #facc15;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --danger: #dc2626;
+  --shadow-soft: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --shadow-strong: 0 18px 42px rgba(15, 23, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---------- Page Wrapper ---------- */
+
+body {
+  background: linear-gradient(
+    135deg,
+    #eef2ff,
+    #f8fafc,
+    #ecfeff
+  );
+}
+
+/* ---------- Form Card ---------- */
+
 form {
-  background-color: #f9fafb;
-  padding: 30px 40px;
-  border-radius: 10px;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  margin-top: 40px;
+  max-width: 560px;
+  margin: 60px auto 80px;
+  padding: 44px 42px;
+  background-color: var(--card-bg);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  position: relative;
 }
 
-/* Heading */
+/* Top accent bar */
+form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    var(--primary-light),
+    var(--accent)
+  );
+  border-radius: 18px 18px 0 0;
+}
+
+/* ---------- Heading ---------- */
+
 form h2 {
+  margin-bottom: 26px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
   text-align: center;
-  margin-bottom: 30px;
-  color: #1f2937;
+  letter-spacing: 0.6px;
 }
 
-/* Labels */
+/* ---------- Labels ---------- */
+
 form label {
-  font-weight: 600;
-  color: #374151;
   display: block;
   margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
 }
 
-/* Inputs & Textarea */
+/* ---------- Inputs & Select ---------- */
+
 form input[type="text"],
 form input[type="date"],
+form input[type="file"],
 form select,
 form textarea {
   width: 100%;
-  padding: 12px;
-  margin-bottom: 20px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font-size: 16px;
-  transition: border-color 0.3s ease;
+  padding: 13px 15px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-dark);
+  background-color: #f9fafb;
+  transition: all 0.25s ease;
 }
 
-form input[type="text"]:focus,
-form input[type="date"]:focus,
-form select:focus,
-form textarea:focus {
-  border-color: #3b82f6;
-  outline: none;
+form textarea {
+  resize: vertical;
+  min-height: 100px;
 }
 
-/* Button Styling */
-form button {
-  background-color: #10b981;
-  color: white;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 6px;
-  font-size: 16px;
+form select {
   cursor: pointer;
-  width: 100%;
-  transition: background-color 0.3s ease;
 }
 
-form button:hover {
-  background-color: #059669;
+/* Focus */
+form input:focus,
+form textarea:focus,
+form select:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
+
+/* ---------- Location Button ---------- */
 
 form button[type="button"] {
-  background-color: #3b82f6;
-  margin-bottom: 20px;
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px dashed var(--primary-light);
+  background-color: rgba(59, 130, 246, 0.06);
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
 }
 
 form button[type="button"]:hover {
-  background-color: #2563eb;
+  background-color: rgba(59, 130, 246, 0.15);
+  transform: translateY(-1px);
 }
 
-form input[type="file"] {
+/* ---------- Submit Button ---------- */
+
+form button[type="submit"] {
   width: 100%;
-  padding: 10px 12px;
-  margin-bottom: 20px
+  padding: 16px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  cursor: pointer;
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-light)
+  );
+  box-shadow: var(--shadow-soft);
+  transition: all 0.3s ease;
+}
+
+form button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-strong);
+}
+
+form button[type="submit"]:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ---------- File Input ---------- */
+
+form input[type="file"] {
+  padding: 10px;
+  background-color: #ffffff;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 600px) {
+  form {
+    margin: 40px 16px;
+    padding: 32px 24px;
+  }
+
+  form h2 {
+    font-size: 20px;
+  }
 }

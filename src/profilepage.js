@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { supabase } from "./authentication/supabase";
 import "./styles/profile.css";
-import Component1 from "./components/component1";
+import Component1 from "./components/header";
 
 function Profile() {
   const [user, setUser] = useState(null);

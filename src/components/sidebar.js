@@ -11,6 +11,11 @@ import '../styles/sidebar.css';
 const Sidebar = ({ width }) => {
   const navigate = useNavigate();
 
+const logout = () => {
+  localStorage.clear();
+  navigate("/");
+};
+
   return (
     <ProSidebarProvider>
       <div style={{ height: '100vh', width: `${width}px`, display: 'flex' }}>
@@ -20,12 +25,10 @@ const Sidebar = ({ width }) => {
           style={{ width: `${width}px`, minWidth: `${width}px`, maxWidth: `${width}px` }}
         >
           <Menu>
-            <MenuItem onClick={() => navigate('/profile')}>PROFILE</MenuItem>
-            <MenuItem>HISTORY</MenuItem>
+            <MenuItem onClick={() => navigate('/dashboard')}>HISTORY</MenuItem>
             <MenuItem onClick={() => navigate('/lost')}>REPORT ITEM LOST</MenuItem>
             <MenuItem onClick={() => navigate('/found')}>REPORT ITEM FOUND</MenuItem>
-            <MenuItem>CHATS</MenuItem>
-            <MenuItem onClick={() => navigate('/')}>LOGOUT</MenuItem>
+            <MenuItem onClick={logout}>LOGOUT</MenuItem>
           </Menu>
         </ProSidebar>
       </div>

@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #3b82f6;
+  --accent: #facc15;
+  --bg: #f1f5f9;
+  --panel-bg: #ffffff;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---------- Page Wrapper ---------- */
+
+.guide-container {
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+
+/* ---------- Content Area ---------- */
+
+.guide-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 40px;
+}
+
+/* ---------- Sections ---------- */
+
+.guide-section {
+  background-color: var(--panel-bg);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-soft);
+  border-left: 5px solid transparent;
+}
+
+.guide-section h2 {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.guide-section h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.guide-section p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.guide-section ul {
+  padding-left: 20px;
+  margin-top: 10px;
+}
+
+.guide-section li {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+/* ---------- Highlight Section ---------- */
+
+.guide-section.highlight {
+  border-left-color: var(--accent);
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #fefce8
+  );
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+  .guide-content {
+    padding: 40px 20px;
+  }
+
+  .guide-section {
+    padding: 22px;
+  }
+
+  .guide-section h2 {
+    font-size: 22px;
+  }
+}

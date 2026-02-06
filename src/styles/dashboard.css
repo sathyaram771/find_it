@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --primary: #2563eb;
+  --primary-soft: #dbeafe;
+  --bg-main: #f8fafc;
+  --card-bg: #ffffff;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+.dashboard-container {
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  padding: 40px 24px 60px;
+}
+
+.dashboard-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 40px 0 20px;
+  border-left: 4px solid var(--primary);
+  padding-left: 12px;
+}
+
+.item-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 26px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.item-details {
+  flex: 1;
+}
+
+.item-details p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.item-details p b {
+  color: var(--text-dark);
+}
+
+.status {
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.status.open {
+  color: var(--danger);
+}
+
+.status.closed {
+  color: var(--success);
+}
+
+.item-details img {
+  margin-top: 14px;
+  max-width: 180px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.close-section {
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+
+.close-section input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.close-btn {
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  border: none;
+}
+
+.close-btn.open {
+  background-color: var(--primary);
+  color: white;
+}
+
+.close-btn.closed {
+  background-color: var(--primary-soft);
+  color: var(--success);
+}
+
+@media (max-width: 768px) {
+  .item-card {
+    flex-direction: column;
+  }
+
+  .item-details img {
+    max-width: 100%;
+  }
+}

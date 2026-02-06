@@ -1,4 +1,4 @@
-import Component1 from "./components/component1";
+import Component1 from "./components/header";
 import { useState } from "react";
 import './styles/lostpage.css';
 import { supabase } from './authentication/supabase';
