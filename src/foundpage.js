@@ -63,6 +63,7 @@ e.preventDefault();
     .getPublicUrl(filePath);
 
   const imageUrl = publicUrlData.publicUrl;
+  const user_email = localStorage.getItem('user_email');
 
   const { data, error } = await supabase.from('found_items').insert([
     {
@@ -74,6 +75,7 @@ e.preventDefault();
       category,
       image_URL: imageUrl,
       case_closed: false,
+      user_email,
     }
   ])
   .select();
@@ -94,8 +96,11 @@ e.preventDefault();
     formData.append("found_category", category);
     formData.append("found_image", image);
     const user_id = localStorage.getItem('user_id');
+    const user_email = localStorage.getItem('user_email');
+    formData.append("found_user_email",user_email);
     formData.append("found_user_id", user_id);
     formData.append("found_item_id",item_id);
+    alert("The user value in foundpage"+user_email);
     try {
       const response = await fetch("http://127.0.0.1:5000/match_with_lost_items", {
         method: "POST",

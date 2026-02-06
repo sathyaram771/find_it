@@ -13,28 +13,18 @@ import clip
 from math import radians, sin, cos, sqrt, atan2
 from flask_cors import CORS
 from uuid import uuid4
-
+import smtplib
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+import requests
+import smtplib
+from uuid import uuid4
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
 
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
 clip_model, preprocess = clip.load("ViT-B/32", device=device)
-
-def create_match(lost_user_id, found_user_id, lost_item_id,found_item_id):
-    chat_room_id = f"{lost_user_id}_{found_user_id}_{uuid4().hex[:6]}"
-    match_data = {
-        "lost_user_id": lost_user_id,
-        "found_user_id": found_user_id,
-        "chat_room_id": chat_room_id,
-        "case_closed": False,
-        "lost_item_id": lost_item_id,
-        "found_item_id":found_item_id
-    }
-    response = requests.post(
-        f"{SUPABASE_URL}/rest/v1/matches",
-        headers={**HEADERS, "Content-Type": "application/json"},
-        json=match_data
-    )
-    print("Match record created:", response.status_code, response.text)
 
 app = Flask(__name__)
 CORS(app)
@@ -52,6 +42,160 @@ HEADERS = {
 }
 
 text_model = SentenceTransformer('paraphrase-MiniLM-L6-v2')
+
+def send_match_email_html_supabase_image(
+    lost_email,
+    lost_name,
+    found_title,
+    category,
+    longitude,
+    latitude,
+    found_date,
+    description,
+    finder_name,
+    finder_email,
+    image_url
+):
+    print(image_url)
+    sender_email = "sathyaalh3@gmail.com"
+    sender_password = "jjai ufqf auvu vsck"
+
+    subject = "Match Found for your Lost Item – Finder Details + Image"
+
+    html_body = f"""
+    <html>
+    <body>
+        <p>Hi <b>{lost_name}</b>,</p>
+
+        <p>A possible match has been found for your lost item.</p>
+
+        <h3>Found Item Details</h3>
+        <ul>
+            <li><b>Title:</b> {found_title}</li>
+            <li><b>Category:</b> {category}</li>
+            <li><b>Found Location longitude:</b> {longitude}</li>
+            <li><b>Found Location latitude:</b> {latitude}</li>
+            <li><b>Found Date:</b> {found_date}</li>
+            <li><b>Description:</b> {description}</li>
+        </ul>
+
+        <h3>Finder Contact Details</h3>
+        <ul>
+            <li><b>Name:</b> {finder_name}</li>
+            <li><b>Email:</b> {finder_email}</li>
+        </ul>
+
+        <h3>Found Item Image</h3>
+        <p><a href="{image_url}" target="_blank">Click here to view the image</a></p>
+
+        <p>Please contact the finder through email to confirm and retrieve the item.</p>
+
+        <p>Thanks,<br/>Lost &amp; Found System</p>
+    </body>
+    </html>
+    """
+
+    msg = MIMEMultipart("alternative")
+    msg["From"] = sender_email
+    msg["To"] = lost_email
+    msg["Subject"] = subject
+    msg.attach(MIMEText(html_body, "html"))
+
+    with smtplib.SMTP("smtp.gmail.com", 587) as server:
+        server.starttls()
+        server.login(sender_email, sender_password)
+        server.sendmail(sender_email, lost_email, msg.as_string())
+
+    return "Email sent successfully"
+
+
+def get_user_details(user_email):
+    response = requests.get(
+        f"{SUPABASE_URL}/rest/v1/users?email=eq.{user_email}&select=id,name,email",
+        headers=HEADERS
+    )
+    if response.status_code != 200 or not response.json():
+        return None
+    return response.json()[0]
+
+
+def get_item_details(table_name, item_id):
+    response = requests.get(
+        f"{SUPABASE_URL}/rest/v1/{table_name}?item_id=eq.{item_id}&select=*",
+        headers=HEADERS
+    )
+    if response.status_code != 200 or not response.json():
+        return None
+    return response.json()[0]
+
+def create_match(lost_user_id, found_user_id, lost_item_id,found_item_id,lost_user_email,found_user_email):
+    chat_room_id = f"{lost_user_id}_{found_user_id}_{uuid4().hex[:6]}"
+    match_data = {
+        "lost_user_id": lost_user_id,
+        "found_user_id": found_user_id,
+        "chat_room_id": chat_room_id,
+        "case_closed": False,
+        "lost_item_id": lost_item_id,
+        "found_item_id":found_item_id
+    }
+    response = requests.post(
+        f"{SUPABASE_URL}/rest/v1/matches",
+        headers={**HEADERS, "Content-Type": "application/json"},
+        json=match_data
+    )
+    print("Match record created:", response.status_code, response.text)
+    
+    lost_user = get_user_details(lost_user_email)
+    found_user = get_user_details(found_user_email)
+    found_item = get_item_details("found_items", found_item_id)
+
+    print(lost_user)
+    print(found_user)
+    print(found_item)
+
+    if not lost_user or not lost_user.get("email"):
+        print("email not sent successfully 1")
+        return {"success": False, "message": "Lost user email not found"}
+
+    if not found_user or not found_user.get("email"):
+        print("email not sent successfully 2")
+        return {"success": False, "message": "Found user email not found"}
+
+    if not found_item:
+        print("email not sent successfully 3")
+        return {"success": False, "message": "Found item details not found"}
+
+    lost_email = lost_user.get("email")
+    lost_name = lost_user.get("name", "User")
+
+    finder_name = found_user.get("name", "Finder")
+    finder_email = found_user.get("email", "Not Provided")
+
+    found_title = found_item.get("title", "Item")
+    category = found_item.get("category", "Not Provided")
+    longitude = found_item.get("longitude", "Not Provided")
+    latitude = found_item.get("latitude","Not Provided")
+    found_date = found_item.get("date", "Not Provided")
+    description = found_item.get("description", "Not Provided")
+    image_url = found_item.get("image_URL", "")
+
+    send_match_email_html_supabase_image(
+        lost_email=lost_email,
+        lost_name=lost_name,
+        found_title=found_title,
+        category=category,
+        latitude = latitude,
+        longitude=longitude,
+        found_date=found_date,
+        description=description,
+        finder_name=finder_name,
+        finder_email=finder_email,
+        image_url=image_url
+    )
+
+    print("email sent successfully")
+
+    return {"success": True, "message": "Match created and email sent", "chat_room_id": chat_room_id}
 
 def image_similarity(path1, path2):
     try:
@@ -164,12 +308,13 @@ def match_with_found_items():
                     "latitude": item["latitude"],
                     "longitude": item["longitude"],
                     "category": item["category"],
-                    "image_path": found_img_path
+                    "image_path": found_img_path,
+                    "case_closed": item["case_closed"]
                 }
                 result = is_potential_match(found_item, lost_item)
-                if result["match"]:
+                if result["match"] and found_item["case_closed"] == False:
                     result["lost_item"] = item
-                    create_match(lost_user_id=request.form["lost_user_id"], found_user_id=item["user_id"],lost_item_id = lost_item_id,found_item_id = item["item_id"])
+                    create_match(lost_user_id=request.form["lost_user_id"], found_user_id=item["user_id"],lost_item_id = lost_item_id,found_item_id = item["item_id"],lost_user_email=request.form["lost_user_email"],found_user_email=item["user_email"])
                     matches.append(result)
                 os.remove(found_img_path)
             except Exception as e:
@@ -211,12 +356,13 @@ def match_with_lost_items():
                     "latitude": item["latitude"],
                     "longitude": item["longitude"],
                     "category": item["category"],
-                    "image_path": lost_img_path
+                    "image_path": lost_img_path,
+                    "case_closed": item["case_closed"]
                 }
                 result = is_potential_match(found_item, lost_item)
-                if result["match"]:
+                if result["match"] and lost_item["case_closed"] == False:
                     result["lost_item"] = item
-                    create_match(lost_user_id=item["user_id"], found_user_id=request.form["found_user_id"],found_item_id=found_item_id,lost_item_id=item["item_id"])
+                    create_match(lost_user_id=item["user_id"], found_user_id=request.form["found_user_id"],found_item_id=found_item_id,lost_item_id=item["item_id"],lost_user_email=item["user_email"],found_user_email=request.form["found_user_email"])
                     matches.append(result)
                 os.remove(lost_img_path)
             except Exception as e:
