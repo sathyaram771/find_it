@@ -4,6 +4,7 @@ import numpy as np
 from PIL import Image
 import requests
 import os
+import sys
 import math
 import yaml
 from io import BytesIO
@@ -26,12 +27,28 @@ from email.mime.text import MIMEText
 device = "cuda" if torch.cuda.is_available() else "cpu"
 clip_model, preprocess = clip.load("ViT-B/32", device=device)
 
-app = Flask(__name__)
+def resource_path(relative_path):
+    """ Get absolute path to resource (works for dev and for PyInstaller) """
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+
+    return os.path.join(base_path, relative_path)
+
+build_path = resource_path("react_build")
+app = Flask(
+    __name__,
+    static_folder=build_path,
+    static_url_path="/"
+)
 CORS(app)
 
 load_dotenv()
 
-with open("config.yaml", "r") as f:
+config_path = resource_path("backend/config.yaml")
+
+with open(config_path, "r") as f:
     config = yaml.safe_load(f)
 
 SUPABASE_URL = 'https://raxfqjcayzyiftzjhabr.supabase.co'
@@ -89,6 +106,7 @@ def send_match_email_html_supabase_image(
         <p><a href="{image_url}" target="_blank">Click here to view the image</a></p>
 
         <p>Please contact the finder through email to confirm and retrieve the item.</p>
+        <p>If this is the belonging of yours, make sure you to get the item_id from this person and enter the same in the dashbboard to close your case.</p>
 
         <p>Thanks,<br/>Lost &amp; Found System</p>
     </body>
@@ -278,6 +296,16 @@ def download_image(image_url):
         return path
     else:
         raise Exception(f"Failed to download image: {image_url}")
+    
+from flask import send_from_directory
+
+@app.route("/")
+def serve():
+    return send_from_directory(app.static_folder, "index.html")
+
+@app.route("/<path:path>")
+def static_files(path):
+    return send_from_directory(app.static_folder, path)
 
 @app.route("/match_with_found_items", methods=["POST"])
 def match_with_found_items():
